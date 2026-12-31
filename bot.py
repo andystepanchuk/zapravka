@@ -3,6 +3,7 @@ import logging
 import sys
 import time
 from datetime import datetime, timedelta
+from logging.handlers import TimedRotatingFileHandler
 
 import gspread
 from aiogram import BaseMiddleware, Bot, Dispatcher, F, Router
@@ -38,13 +39,22 @@ ALLOWED_USERS = []
 BLOCKED_USERS = []
 # ================================================
 
+log_file_handler = TimedRotatingFileHandler(
+    "bot.log",
+    when="midnight",
+    interval=1,
+    backupCount=30,
+    encoding="utf-8",
+)
+log_file_handler.suffix = "%Y-%m-%d"
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)-8s | %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S",
     handlers=[
         logging.StreamHandler(sys.stdout),
-        logging.FileHandler("bot.log", encoding="utf-8"),
+        log_file_handler,
     ],
 )
 logger = logging.getLogger("FuelBot")
